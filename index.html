@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Elektronik Jessie</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #e3f2fd;
+      color: #2c3e50; 
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-container {
+      max-width: 420px;
+      margin: 8% auto;
+      padding: 40px 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.18);
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 12px;
+      color: #1976d2;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .login-container .divider {
+      width: 50px;
+      height: 3px;
+      background: #2196f3;
+      margin: 12px auto;
+      border-radius: 2px;
+    }
+
+    .login-container h3 {
+      margin: 18px 0 16px;
+      color: #1976d2;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 15px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #bbdefb;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.25s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.15);
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+
+    .remember-forgot label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+    }
+
+    .remember-forgot a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .login-btn:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+
+    .signup-link {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .signup-link a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .admin-link {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .admin-link a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .admin-link a:hover {
+      color: #0d47a1;
+      text-decoration: underline;
+    }
+
+    #page-admin-login {
+      background: #e3f2fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .admin-login-container {
+      max-width: 420px;
+      padding: 40px 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.18);
+      text-align: center;
+    }
+
+    .admin-login-container h2,
+    .admin-login-container h3 {
+      color: #1976d2;
+    }
+
+    .admin-login-container .divider {
+      width: 50px;
+      height: 3px;
+      background: #2196f3;
+      margin: 12px auto;
+      border-radius: 2px;
+    }
+
+    .admin-input-group {
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .admin-input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 15px;
+    }
+
+    .admin-input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #bbdefb;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.25s ease;
+    }
+
+    .admin-input-group input:focus {
+      outline: none;
+      border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.15);
+    }
+
+    .admin-remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+
+    .admin-remember-forgot label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+    }
+
+    .admin-remember-forgot a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .admin-remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .admin-login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .admin-login-btn:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+
+    header {
+      background: #1976d2;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    nav a:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+
+    /* === MAIN CONTENT === */
+    main {
+      padding: 24px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 32px;
+      color: #1976d2;
+      font-size: 28px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #1976d2, #2196f3);
+      color: white;
+      padding: 22px;
+      text-align: center;
+      border-radius: 12px;
+      margin: 28px 0;
+      box-shadow: 0 6px 15px rgba(33, 150, 243, 0.25);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    .promo-banner h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .promo-banner p {
+      font-size: 17px;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.12);
+      transition: all 0.25s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(33, 150, 243, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 8px;
+      color: #1976d2;
+      font-size: 18px;
+    }
+
+    .product-card p {
+      margin: 6px 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .product-detail {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.12);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .product-detail img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .product-detail h2 {
+      color: #1976d2;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .product-detail .price {
+      font-size: 24px;
+      color: #e74c3c;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+
+    .product-detail .btn-buy {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.25s ease;
+    }
+
+    .product-detail .btn-buy:hover {
+      background: #219653;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.12);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #1976d2;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 44px;
+      font-weight: bold;
+    }
+
+    .profile-info p {
+      margin: 8px 0;
+      font-size: 16px;
+      color: #2c3e50;
+    }
+
+    .contact-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.12);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .contact-item h3 {
+      color: #1976d2;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .contact-item p {
+      margin: 6px 0;
+      color: #555;
+    }
+
+    .store-image-container img {
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .admin-container {
+      padding: 24px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .admin-section {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.12);
+    }
+
+    .admin-section h2 {
+      margin-bottom: 20px;
+      color: #1976d2;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eaeff5;
+    }
+
+    th {
+      background: #e3f2fd;
+      color: #1976d2;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background: #f8fbff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      margin-top: 40px;
+      color: #546e7a;
+      background: #bbdefb;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .login-container,
+      .admin-login-container {
+        margin: 12% auto;
+        padding: 28px 20px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page-login" class="page">
+    <div class="login-container">
+      <h2>Toko Elektronik Jessie</h2>
+      <div class="divider"></div>
+      <h3>Login</h3>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required placeholder="Masukkan Username" />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="Masukkan Password" />
+        </div>
+        <div class="remember-forgot">
+          <label>
+            <input type="checkbox" id="remember"> Ingat Saya
+          </label>
+          <a href="#">Lupa Password?</a>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <p class="signup-link">Belum punya akun? <a href="#">Daftar</a></p>
+      <p class="admin-link">Admin? <a href="#" onclick="showPage('page-admin-login'); return false;">Login Here</a></p>
+    </div>
+  </div>
+
+  <div id="page-admin-login" class="page hidden">
+    <div class="admin-login-container">
+      <h2>Toko Elektronik Jessie</h2>
+      <div class="divider"></div>
+      <h3>Admin Login</h3>
+      <form id="adminLoginForm">
+        <div class="admin-input-group">
+          <label for="adminName">Admin</label>
+          <input type="text" id="adminName" required placeholder="Masukkan nama admin" value="jes" />
+        </div>
+        <div class="admin-input-group">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" required placeholder="Masukkan email" value="jes@gmail.com" />
+        </div>
+        <div class="admin-input-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required placeholder="Masukkan password" value="..." />
+        </div>
+        <div class="admin-remember-forgot">
+          <label>
+            <input type="checkbox" id="adminRemember"> Ingat Saya
+          </label>
+          <a href="#">Lupa Password?</a>
+        </div>
+        <button type="submit" class="admin-login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="page-dashboard" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-contact')">Kontak</a></li>
+          <li><a href="#" onclick="showPage('page-profile')">Profil</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Toko Elektronik Jessie</h1>
+
+      <div class="promo-banner">
+        <h2>PROMO AKHIR TAHUN!</h2>
+        <p>Diskon hingga 50% untuk semua produk elektronik! Beli sekarang sebelum kehabisan!</p>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" onclick="showPage('page-product-tv')">
+          <img src="tv.jpeg" alt="TV 4K">
+          <h3>Smart TV 4K 55"</h3>
+          <p><strong>Rp 19.999.000</strong></p>
+          <p>Tampilan tajam, HDR, Smart OS</p>
+        </div>
+        <div class="product-card" onclick="showPage('page-product-fridge')">
+          <img src="kulkas.jpeg" alt="Kulkas">
+          <h3>Kulkas 2 Pintu Inverter</h3>
+          <p><strong>Rp 7.249.000</strong></p>
+          <p>Hemat listrik, kapasitas besar</p>
+        </div>
+        <div class="product-card" onclick="showPage('page-product-ac')">
+          <img src="ac.jpeg" alt="AC">
+          <h3>AC Split 1.5 PK</h3>
+          <p><strong>Rp 4.899.000</strong></p>
+          <p>Sejuk instan, hemat energi</p>
+        </div>
+        <div class="product-card" onclick="showPage('page-product-washer')">
+          <img src="cuci.jpeg" alt="Mesin Cuci">
+          <h3>Mesin Cuci Front Load</h3>
+          <p><strong>Rp 9.999.000</strong></p>
+          <p>Canggih, tenang, efisien</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie. Semua hak cipta dilindungi.</p>
+    </footer>
+  </div>
+
+  <div id="page-profile" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="profile-card">
+        <div class="profile-avatar">J</div>
+        <div class="profile-info">
+          <h2>jessie user</h2>
+          <p>Username: jessie_user</p>
+          <p>Email: jessie@gmail.com</p>
+          <p>Status: Member Aktif</p>
+          <p>Bergabung sejak: Januari 2019</p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-contact" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="contact-section">
+        <h1>Kontak & Lokasi Kami</h1>
+        <div class="contact-info">
+          <div class="contact-item">
+            <h3>Alamat Toko</h3>
+            <p>Jl. Jamin Giniting No. 1211</p>
+            <p>Kota Medan, Sumatra Utara</p>
+            <p>Indonesia</p>
+          </div>
+          <div class="contact-item">
+            <h3>Kontak</h3>
+            <p>📞 (021) 1234-5678</p>
+            <p>📱 +62 812-3456-7890</p>
+            <p>✉️ tokoelektronikjessie@gmail.com</p>
+          </div>
+        </div>
+        <div class="store-image-container">
+          <img src="toko.jpeg" alt="Foto Toko Elektronik Jessie" class="store-image">
+          <p class="image-caption">📍 Foto toko kami di Jl. Jamin Giniting No. 1211 — Tempat belanja elektronik paling nyaman!</p> 
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-product-tv" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="product-detail">
+        <img src="tv.jpeg" alt="Smart TV 4K">
+        <h2>Smart TV 4K 55 Inci</h2>
+        <p>Layar Ultra HD 4K dengan teknologi HDR10+, suara Dolby Atmos, dan sistem operasi pintar berbasis Android.</p>
+        <div class="price">Rp 19.999.000</div>
+        <p>Garansi resmi 2 tahun</p>
+        <button class="btn-buy">Beli Sekarang</button>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-product-fridge" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="product-detail">
+        <img src="kulkas.jpeg" alt="Kulkas">
+        <h2>Kulkas 2 Pintu Inverter</h2>
+        <p>Kapasitas 500L, teknologi inverter hemat listrik, fitur anti-bakteri, dan desain elegan.</p>
+        <div class="price">Rp 7.249.000</div>
+        <p>Garansi resmi 3 tahun | Cicilan 0% hingga 12 bulan</p>
+        <button class="btn-buy">Beli Sekarang</button>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-product-ac" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="product-detail">
+        <img src="ac.jpeg" alt="AC">
+        <h2>AC Split 1.5 PK Hemat Energi</h2>
+        <p>Pendingin ruangan dengan teknologi inverter, hemat listrik hingga 60%, dan fitur sleep mode.</p>
+        <div class="price">Rp 4.899.000</div>
+        <p>Gratis pasang & isi freon | Garansi 1 tahun</p>
+        <button class="btn-buy">Beli Sekarang</button>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-product-washer" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Beranda</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="product-detail">
+        <img src="cuci.jpeg" alt="Mesin Cuci">
+        <h2>Mesin Cuci Front Load 10kg</h2>
+        <p>Kapasitas besar, teknologi steam untuk sterilisasi, dan program cuci otomatis.</p>
+        <div class="price">Rp 9.999.000</div>
+        <p>Cicilan 0% | Garansi 2 tahun</p>
+        <button class="btn-buy">Beli Sekarang</button>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie</p>
+    </footer>
+  </div>
+
+  <div id="page-admin" class="page hidden">
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('page-dashboard')">Kembali ke Dashboard</a></li>
+          <li><a href="#" onclick="showPage('page-login')">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="admin-container">
+
+      <section class="admin-section">
+        <h2>Data Member / Client</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>sinta</td><td>sinta@gmail.com</td><td>Aktif</td></tr>
+            <tr><td>2</td><td>chris</td><td>chris@gmail.com</td><td>Aktif</td></tr>
+            <tr><td>3</td><td>laura</td><td>laura@gmail.com</td><td>Aktif</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="admin-section">
+        <h2>Riwayat Transaksi</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Transaksi</th>
+              <th>Pelanggan</th>
+              <th>Total</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#TRX001</td><td>sinta</td><td>Rp 7.249.000</td><td>2025-10-01</td></tr>
+            <tr><td>#TRX002</td><td>chris</td><td>Rp 19.999.000</td><td>2025-10-03</td></tr>
+            <tr><td>#TRX003</td><td>laura</td><td>Rp 4.899.000</td><td>2025-10-04</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer>
+      <p>© 2025 Toko Elektronik Jessie - Panel Admin</p>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim().toLowerCase();
+      if (username === 'admin') {
+        alert('Silakan login sebagai admin melalui halaman khusus.');
+        showPage('page-admin-login');
+      } else if (username) {
+        showPage('page-dashboard');
+      } else {
+        alert('Username tidak boleh kosong!');
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const adminName = document.getElementById('adminName').value.trim().toLowerCase();
+      const adminEmail = document.getElementById('adminEmail').value.trim();
+      const adminPassword = document.getElementById('adminPassword').value;
+
+      if (adminName === 'jes' && adminEmail === 'jes@gmail.com' && adminPassword === '...') {
+        showPage('page-admin');
+      } else {
+        alert('Login admin gagal. Pastikan data benar.');
+      }
+    });
+  </script>
+</body>
+</html>
